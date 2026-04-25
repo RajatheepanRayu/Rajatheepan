@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RJT TechSecure Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0b1220;
+      color: #e5e7eb;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container {
+      width: min(1150px, 92%);
+      margin: auto;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(11, 18, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+    }
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #60a5fa;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.3s ease;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    .logo:hover {
+      transform: scale(1.05);
+      color: #93c5fd;
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #d1d5db;
+      font-size: 0.95rem;
+      transition: color 0.3s ease, transform 0.3s ease;
+      position: relative;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+    .nav-links a:hover {
+      color: #60a5fa;
+      background: rgba(96,165,250,0.1);
+      transform: translateY(-2px);
+    }
+    .nav-links a:hover {
+      color: #60a5fa;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #60a5fa;
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.3s ease;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    .btn:hover::before {
+      left: 100%;
+    }
+    .btn:hover { 
+      transform: translateY(-2px); 
+      box-shadow: 0 15px 30px rgba(37, 99, 235, 0.35);
+    }
+    .btn:active {
+      transform: translateY(0);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: #60a5fa;
+    }
+    .hero {
+      padding: 88px 0 70px;
+      background:
+        radial-gradient(circle at top right, rgba(14,165,233,0.18), transparent 30%),
+        radial-gradient(circle at top left, rgba(37,99,235,0.18), transparent 25%),
+        radial-gradient(circle at bottom center, rgba(96,165,250,0.05), transparent 40%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" font-size="100" fill="rgba(96,165,250,0.03)">🔒</text></svg>');
+      background-size: 100px 100px;
+      animation: float 20s infinite linear;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(96,165,250,0.02)"/><circle cx="80" cy="80" r="2" fill="rgba(96,165,250,0.02)"/><circle cx="80" cy="20" r="2" fill="rgba(96,165,250,0.02)"/><circle cx="20" cy="80" r="2" fill="rgba(96,165,250,0.02)"/></svg>');
+      background-size: 150px 150px;
+      animation: float 30s infinite linear reverse;
+    }
+    @keyframes float {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(-100px, -100px); }
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .tag {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid rgba(96,165,250,0.35);
+      border-radius: 999px;
+      color: #93c5fd;
+      background: rgba(37,99,235,0.12);
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.8; }
+    }
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 4rem);
+      line-height: 1.1;
+      margin-bottom: 18px;
+      color: #fff;
+      animation: slideInLeft 0.8s ease;
+    }
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    .hero p {
+      color: #cbd5e1;
+      margin-bottom: 28px;
+      max-width: 640px;
+      animation: slideInLeft 1s ease;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      animation: slideInUp 1.2s ease;
+    }
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .hero-card, .card, .contact-box {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hero-card:hover, .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+    }
+    .hero-card {
+      padding: 28px;
+      animation: slideInRight 0.8s ease;
+    }
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    .hero-card h3 { color: #fff; margin-bottom: 16px; }
+    .hero-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+    .hero-list li {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.04);
+      color: #dbeafe;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .hero-list li:hover {
+      background: rgba(96,165,250,0.15);
+      transform: translateX(5px);
+    }
+    section { 
+      padding: 70px 0; 
+      position: relative;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 38px;
+    }
+    .section-title h2 {
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      color: white;
+      margin-bottom: 10px;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      border-radius: 2px;
+    }
+    .section-title p { color: #cbd5e1; max-width: 760px; margin: 20px auto 0; }
+    .services-grid, .features-grid, .stats-grid {
+      display: grid;
+      gap: 22px;
+    }
+    .services-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .features-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .stats-grid {
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 20px;
+    }
+    .card {
+      padding: 24px;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(96,165,250,0.1) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .card:hover::before {
+      opacity: 1;
+    }
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 30px 60px rgba(37, 99, 235, 0.2);
+    }
+    .card h3 {
+      color: #fff;
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+    }
+    .card p { color: #cbd5e1; }
+    .icon {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.28), rgba(14,165,233,0.18));
+      margin: 0 auto 14px;
+      font-size: 1.4rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      z-index: 1;
+    }
+    .card:hover .icon {
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+    }
+    .about-grid, .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .about-box {
+      padding: 28px;
+    }
+    .about-box ul li {
+      margin-bottom: 8px;
+      transition: color 0.3s ease;
+    }
+    .about-box ul li:hover {
+      color: #60a5fa;
+    }
+    .stat {
+      padding: 22px;
+      text-align: center;
+      transition: transform 0.3s ease, background 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(96,165,250,0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .stat:hover::before {
+      opacity: 1;
+    }
+    .stat:hover {
+      transform: scale(1.05) translateY(-5px);
+    }
+    .stat h3 {
+      font-size: 2rem;
+      color: #60a5fa;
+    }
+    .stat p {
+      color: #cbd5e1;
+      margin-top: 6px;
+    }
+    form {
+      display: grid;
+      gap: 14px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: white;
+      font-family: inherit;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #60a5fa;
+      background: rgba(255,255,255,0.08);
+      box-shadow: 0 0 0 3px rgba(96,165,250,0.1), 0 8px 25px rgba(96,165,250,0.15);
+      transform: translateY(-2px);
+    }
+    textarea { min-height: 130px; resize: vertical; }
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 24px 0;
+      color: #94a3b8;
+      text-align: center;
+    }
+    .contact-box {
+      padding: 24px;
+    }
+    .contact-box h3 {
+      color: white;
+      margin-bottom: 14px;
+    }
+    .contact-box p {
+      margin-bottom: 10px;
+      color: #cbd5e1;
+    }
+    .scroll-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 999;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+    }
+    .scroll-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    .scroll-to-top:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(37, 99, 235, 0.4);
+    }
+    .scroll-to-top::before {
+      content: "↑";
+      color: white;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 999;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+      transition: all 0.3s ease;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 15px 35px rgba(37, 211, 102, 0.4);
+    }
+    .whatsapp-float::before {
+      content: "💬";
+      font-size: 1.5rem;
+    }
+    .loading-spinner {
+      display: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top: 2px solid white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .success-message {
+      display: none;
+      padding: 12px;
+      background: rgba(34, 197, 94, 0.2);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      border-radius: 8px;
+      color: #4ade80;
+      text-align: center;
+      margin-top: 10px;
+    }
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid, .contact-grid, .services-grid, .features-grid, .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        flex-direction: column;
+        gap: 14px;
+      }
+      .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .hero {
+        padding-top: 60px;
+      }
+      .mobile-menu {
+        display: flex;
+      }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(11, 18, 32, 0.98);
+        backdrop-filter: blur(10px);
+        flex-direction: column;
+        padding: 20px;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .mobile-menu span {
+      width: 25px;
+      height: 3px;
+      background: #60a5fa;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .mobile-menu:hover span {
+      background: #93c5fd;
+    }
+    .mobile-menu.active span:nth-child(1) {
+      transform: rotate(45deg) translate(6px, 6px);
+    }
+    .mobile-menu.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .mobile-menu.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+    /* Advanced animations */
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.8; }
+    }
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 5px rgba(96,165,250,0.5); }
+      50% { box-shadow: 0 0 20px rgba(96,165,250,0.8); }
+    }
+    /* Loading animation */
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: #60a5fa;
+      animation: spin 1s ease-in-out infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    /* Parallax effect */
+    .parallax {
+      transform: translateZ(0);
+      will-change: transform;
+    }
+    /* Glass morphism effect */
+    .glass {
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">RJT TechSecure Solutions</div>
+        <div class="nav-links">
+          <a href="#home">Home</a>
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+          <a href="#contact" class="btn">Get Quote</a>
+        </div>
+        <div class="mobile-menu" onclick="toggleMobileMenu()">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="tag">Security • Networking • Computer Solutions</span>
+          <h1>Smart IT & Security Solutions for Home and Business</h1>
+          <p>
+            RJT TechSecure Solutions provides CCTV installation, IP camera setup, computer repair,
+            networking, printer installation, computer assembling, and technical support with a professional finish.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn">Request Service</a>
+            <a href="#services" class="btn btn-outline">View Services</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3>Our Main Services</h3>
+          <ul class="hero-list">
+            <li>📷 CCTV & IP Camera Installation</li>
+            <li>🖥️ Computer Repair & Assembling</li>
+            <li>🌐 Networking Setup & Troubleshooting</li>
+            <li>🖨️ Printer Installation & Support</li>
+            <li>🔧 On-site Technical Maintenance</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-title">
+          <h2>Our Services</h2>
+          <p>Professional solutions designed for offices, shops, homes, and growing businesses.</p>
+        </div>
+        <div class="services-grid">
+          <div class="card">
+            <div class="icon">📹</div>
+            <h3>CCTV Installation</h3>
+            <p>Complete analog and IP camera installation, DVR/NVR setup, remote view configuration, and maintenance support.</p>
+          </div>
+          <div class="card">
+            <div class="icon">💻</div>
+            <h3>Computer Repair</h3>
+            <p>Desktop and laptop troubleshooting, hardware replacement, software installation, formatting, and performance fixes.</p>
+          </div>
+          <div class="card">
+            <div class="icon">🌍</div>
+            <h3>Networking</h3>
+            <p>Router setup, cable management, office network configuration, Wi‑Fi optimization, and device connectivity solutions.</p>
+          </div>
+          <div class="card">
+            <div class="icon">🖨️</div>
+            <h3>Printer Services</h3>
+            <p>Printer installation, driver setup, network printer sharing, and issue fixing for home and office printers.</p>
+          </div>
+          <div class="card">
+            <div class="icon">🧩</div>
+            <h3>Computer Assembling</h3>
+            <p>Custom PC building for office, study, gaming, and business requirements with proper cable and performance setup.</p>
+          </div>
+          <div class="card">
+            <div class="icon">🛠️</div>
+            <h3>Technical Support</h3>
+            <p>Fast support for installation, maintenance, upgrades, security systems, and day-to-day business technology needs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-title">
+          <h2>Why Choose RJT?</h2>
+          <p>We combine technical skill, clean installation work, and practical support for every customer.</p>
+        </div>
+        <div class="about-grid">
+          <div class="hero-card about-box">
+            <h3>About Our Company</h3>
+            <p>
+              RJT TechSecure Solutions focuses on reliable technology and security services. We help customers protect their spaces,
+              improve device performance, and build stable network systems that work every day.
+            </p>
+            <ul>
+              <li>Professional on-site service</li>
+              <li>Neat installation and setup</li>
+              <li>Affordable support for homes and businesses</li>
+              <li>Fast response and customer-friendly service</li>
+            </ul>
+          </div>
+          <div>
+            <div class="features-grid">
+              <div class="card">
+                <h3>Trusted Service</h3>
+                <p>Reliable solutions with attention to quality and safety.</p>
+              </div>
+              <div class="card">
+                <h3>Modern Equipment</h3>
+                <p>Support for CCTV, IP cameras, networking tools, and computer hardware.</p>
+              </div>
+              <div class="card">
+                <h3>Business Friendly</h3>
+                <p>Suitable for offices, shops, schools, and small business environments.</p>
+              </div>
+              <div class="card">
+                <h3>Customer Support</h3>
+                <p>Easy communication for setup, repair, and future maintenance needs.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="card stat"><h3>100%</h3><p>Service Focus</p></div>
+          <div class="card stat"><h3>24/7</h3><p>Support Mindset</p></div>
+          <div class="card stat"><h3>Fast</h3><p>Response</p></div>
+          <div class="card stat"><h3>Clean</h3><p>Installation</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Electricity Bill Calculator Section -->
+    <section id="electricity-calculator" class="glass" style="padding: 60px 0; margin: 40px 0; border-radius: 20px;">
+      <div class="container">
+        <div class="section-title">
+          <h2>Electricity Bill Calculator</h2>
+          <p>Calculate your electricity bill with detailed breakdown including energy charges, fixed charges, and discounts</p>
+        </div>
+        <div class="calculator-container" style="max-width: 700px; margin: 0 auto; padding: 40px; background: rgba(255,255,255,0.05); border-radius: 15px; backdrop-filter: blur(10px);">
+          <div class="form-group">
+            <label for="units" style="display: block; margin-bottom: 10px; color: #cbd5e1; font-weight: 600;">Enter Units Consumed:</label>
+            <input type="number" id="units" placeholder="Enter electricity units consumed" style="width: 100%; padding: 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: white; font-size: 16px;">
+          </div>
+          <div style="display: flex; gap: 15px; margin-top: 20px;">
+            <button onclick="calculateBill()" class="btn" style="flex: 1; padding: 15px; font-size: 16px;">Calculate Bill</button>
+            <button onclick="clearBill()" class="btn btn-outline" style="flex: 1; padding: 15px; font-size: 16px;">Clear</button>
+          </div>
+          <div id="bill-result" style="margin-top: 20px; padding: 25px; background: rgba(96,165,250,0.1); border-radius: 10px; border-left: 4px solid #60a5fa; display: none;">
+            <h3 style="color: #60a5fa; margin-bottom: 15px; font-size: 18px;">Electricity Bill Details</h3>
+            <div style="border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px; margin-bottom: 10px;">
+              <p id="units-consumed" style="color: white; margin: 5px 0;"><strong>Units Consumed:</strong> <span></span></p>
+              <p id="energy-charge" style="color: white; margin: 5px 0;"><strong>Energy Charge:</strong> <span></span></p>
+              <p id="fixed-charge" style="color: white; margin: 5px 0;"><strong>Fixed Charge:</strong> <span></span></p>
+              <p id="discount" style="color: #fbbf24; margin: 5px 0;"><strong>Discount:</strong> <span></span></p>
+            </div>
+            <p id="total-bill" style="color: #60a5fa; font-size: 20px; font-weight: 700; margin: 10px 0;"><strong>Total Bill:</strong> <span></span></p>
+            <div id="discount-info" style="margin-top: 10px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-title">
+          <h2>Contact Us</h2>
+          <p>Need CCTV installation, networking support, or computer repair? Send your details below.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-box">
+            <h3>Get in Touch</h3>
+            <p><strong>Company:</strong> RJT TechSecure Solutions</p>
+            <p><strong>Email:</strong> rajatheepanrajatheepan113@gmail.com</p>
+            <p><strong>Phone / WhatsApp:</strong> 0764584592</p>
+            <p><strong>Services:</strong> CCTV, IP Cameras, Computer Repair, Networking, Printers, PC Building</p>
+          </div>
+          <div class="contact-box">
+            <form onsubmit="sendMessage(event)">
+              <input type="text" id="name" placeholder="Your Name" required>
+              <input type="tel" id="phone" placeholder="Phone Number" required>
+              <input type="text" id="service" placeholder="Service Needed" required>
+              <textarea id="message" placeholder="Your Message"></textarea>
+              <button class="btn" type="submit">
+                <span id="btnText">Send Request</span>
+                <div class="loading-spinner" id="loadingSpinner"></div>
+              </button>
+              <div class="success-message" id="successMessage">
+                Thank you! Your request has been received successfully. We'll contact you soon!
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 RJT TechSecure Solutions. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <div class="scroll-to-top" id="scrollToTop" onclick="scrollToTop()"></div>
+  <div class="whatsapp-float" onclick="openWhatsApp()"></div>
+
+  <script>
+    // Enhanced Electricity Bill Calculator Function
+    function calculateBill() {
+      const unitsInput = document.getElementById('units');
+      const billResult = document.getElementById('bill-result');
+      
+      const unitsConsumed = document.getElementById('units-consumed').querySelector('span');
+      const energyCharge = document.getElementById('energy-charge').querySelector('span');
+      const fixedCharge = document.getElementById('fixed-charge').querySelector('span');
+      const discount = document.getElementById('discount').querySelector('span');
+      const totalBill = document.getElementById('total-bill').querySelector('span');
+      const discountInfo = document.getElementById('discount-info');
+      
+      const units = parseFloat(unitsInput.value);
+      
+      if (isNaN(units) || units <= 0) {
+        alert('Please enter valid units!');
+        return;
+      }
+      
+      let bill = 0;
+      let fixedChargeAmount = 0;
+      let totalBillAmount = 0;
+      let discountAmount = 0;
+      
+      // Enhanced calculation logic (same as Java GUI)
+      if (units <= 30) {
+        bill = units * 5;
+        fixedChargeAmount = 50;
+      } else if (units <= 60) {
+        bill = (30 * 5) + ((units - 30) * 10);
+        fixedChargeAmount = 75;
+      } else if (units <= 90) {
+        bill = (30 * 5) + (30 * 10) + ((units - 60) * 15);
+        fixedChargeAmount = 100;
+      } else {
+        bill = (30 * 5) + (30 * 10) + (30 * 15) + ((units - 90) * 20);
+        fixedChargeAmount = 150;
+      }
+      
+      totalBillAmount = bill + fixedChargeAmount;
+      
+      // Apply discount if total bill exceeds Rs. 5000
+      if (totalBillAmount > 5000) {
+        discountAmount = totalBillAmount * 0.10;
+        totalBillAmount = totalBillAmount - discountAmount;
+      }
+      
+      // Display detailed results
+      unitsConsumed.textContent = units;
+      energyCharge.textContent = `Rs. ${bill.toFixed(2)}`;
+      fixedCharge.textContent = `Rs. ${fixedChargeAmount.toFixed(2)}`;
+      discount.textContent = discountAmount > 0 ? `Rs. ${discountAmount.toFixed(2)}` : 'Rs. 0.00';
+      totalBill.textContent = `Rs. ${totalBillAmount.toFixed(2)}`;
+      
+      // Show discount notification
+      if (discountAmount > 0) {
+        discountInfo.innerHTML = '<span style="color: #fbbf24;">✓ A 10% discount has been applied!</span>';
+      } else {
+        discountInfo.innerHTML = '';
+      }
+      
+      // Show result with animation
+      billResult.style.display = 'block';
+      billResult.style.animation = 'slideInUp 0.5s ease';
+    }
+
+    // Clear function
+    function clearBill() {
+      document.getElementById('units').value = '';
+      document.getElementById('bill-result').style.display = 'none';
+    }
+
+    // Handle Enter key in units input
+    document.getElementById('units').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        calculateBill();
+      }
+    });
+
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+      const navLinks = document.getElementById('navLinks');
+      navLinks.classList.toggle('active');
+    }
+
+    function closeMobileMenu() {
+      const navLinks = document.getElementById('navLinks');
+      navLinks.classList.remove('active');
+    }
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Scroll to top functionality
+    window.addEventListener('scroll', () => {
+      const scrollToTop = document.getElementById('scrollToTop');
+      if (window.pageYOffset > 300) {
+        scrollToTop.classList.add('visible');
+      } else {
+        scrollToTop.classList.remove('visible');
+      }
+
+      // Header background on scroll
+      const header = document.querySelector('header');
+      if (window.pageYOffset > 50) {
+        header.style.background = 'rgba(11, 18, 32, 0.98)';
+      } else {
+        header.style.background = 'rgba(11, 18, 32, 0.92)';
+      }
+    });
+
+    function scrollToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }
+
+    // WhatsApp integration
+    function openWhatsApp() {
+      const phoneNumber = '94764584592'; // Sri Lanka country code + number
+      const message = 'Hi! I\'m interested in your tech services. Can you provide more information?';
+      const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+    }
+
+    // Enhanced form submission
+    function sendMessage(event) {
+      event.preventDefault();
+      
+      const btnText = document.getElementById('btnText');
+      const loadingSpinner = document.getElementById('loadingSpinner');
+      const successMessage = document.getElementById('successMessage');
+      const submitBtn = event.target.querySelector('button[type="submit"]');
+      
+      // Show loading state
+      btnText.style.display = 'none';
+      loadingSpinner.style.display = 'block';
+      submitBtn.disabled = true;
+      
+      // Simulate API call (replace with actual form submission)
+      setTimeout(() => {
+        const name = document.getElementById('name').value;
+        const phone = document.getElementById('phone').value;
+        const service = document.getElementById('service').value;
+        const message = document.getElementById('message').value;
+        
+        // Create WhatsApp message with form data
+        const whatsappMessage = `New Service Request:\n\nName: ${name}\nPhone: ${phone}\nService: ${service}\nMessage: ${message}`;
+        const phoneNumber = '94764584592';
+        const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+        
+        // Hide loading and show success
+        loadingSpinner.style.display = 'none';
+        successMessage.style.display = 'block';
+        
+        // Open WhatsApp with the message
+        window.open(whatsappUrl, '_blank');
+        
+        // Reset form after delay
+        setTimeout(() => {
+          event.target.reset();
+          btnText.style.display = 'inline';
+          submitBtn.disabled = false;
+          successMessage.style.display = 'none';
+        }, 3000);
+      }, 1500);
+    }
+
+    // Intersection Observer for animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    // Observe cards for animation
+    document.addEventListener('DOMContentLoaded', () => {
+      const cards = document.querySelectorAll('.card, .hero-card, .stat');
+      cards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(card);
+      });
+    });
+
+    // Add typing effect to hero title
+    const heroTitle = document.querySelector('h1');
+    const originalText = heroTitle.textContent;
+    heroTitle.textContent = '';
+    let charIndex = 0;
+
+    function typeWriter() {
+      if (charIndex < originalText.length) {
+        heroTitle.textContent += originalText.charAt(charIndex);
+        charIndex++;
+        setTimeout(typeWriter, 50);
+      }
+    }
+
+    // Start typing effect when page loads
+    window.addEventListener('load', () => {
+      setTimeout(typeWriter, 500);
+    });
+  </script>
+</body>
+</html>
+

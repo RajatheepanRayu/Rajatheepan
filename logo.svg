@@ -1,0 +1,51 @@
+<svg width="200" height="60" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background shield shape -->
+  <defs>
+    <linearGradient id="shieldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0ea5e9;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#60a5fa;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#93c5fd;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Shield icon -->
+  <g transform="translate(5, 8)">
+    <!-- Shield outline -->
+    <path d="M20 5 L35 5 L35 25 Q35 35 20 42 Q5 35 5 25 L5 5 Z" 
+          fill="url(#shieldGradient)" 
+          stroke="#60a5fa" 
+          stroke-width="1.5"/>
+    
+    <!-- Lock symbol inside shield -->
+    <g transform="translate(20, 22)">
+      <!-- Lock body -->
+      <rect x="-8" y="-5" width="16" height="12" rx="2" fill="white" opacity="0.9"/>
+      <!-- Lock shackle -->
+      <path d="M-6 -5 L-6 -8 Q-6 -12 0 -12 Q6 -12 6 -8 L6 -5" 
+            stroke="white" 
+            stroke-width="2.5" 
+            fill="none" 
+            opacity="0.9"/>
+      <!-- Keyhole -->
+      <circle cx="0" cy="0" r="2" fill="#2563eb"/>
+      <rect x="-1" y="0" width="2" height="3" fill="#2563eb"/>
+    </g>
+  </g>
+  
+  <!-- Company text -->
+  <text x="50" y="25" font-family="Arial, sans-serif" font-size="14" font-weight="800" fill="url(#textGradient)">
+    RJT TechSecure
+  </text>
+  <text x="50" y="42" font-family="Arial, sans-serif" font-size="10" font-weight="600" fill="#94a3b8">
+    Solutions
+  </text>
+  
+  <!-- Tech dots decoration -->
+  <circle cx="175" cy="15" r="2" fill="#60a5fa" opacity="0.6"/>
+  <circle cx="185" cy="20" r="1.5" fill="#93c5fd" opacity="0.6"/>
+  <circle cx="180" cy="28" r="1" fill="#60a5fa" opacity="0.4"/>
+  <circle cx="190" cy="25" r="1.5" fill="#0ea5e9" opacity="0.5"/>
+</svg>
